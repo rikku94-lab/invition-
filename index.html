@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation Card Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="site-title">💌 Wedding Invitation Generator</h1>
+
+    <div class="form-section">
+      <label for="friendName">Enter Friend's Name</label>
+      <input
+        type="text"
+        id="friendName"
+        placeholder="e.g. Sarah Johnson"
+        maxlength="60"
+        autocomplete="off"
+      />
+      <button id="generateBtn" onclick="generateInvitation()">Generate Invitation</button>
+    </div>
+
+    <div id="cardWrapper" class="card-wrapper hidden" aria-live="polite">
+      <div class="invitation-card" id="invitationCard">
+        <div class="card-top-ornament">✦ ✦ ✦</div>
+
+        <p class="dear-label">Dear</p>
+        <h2 class="friend-name" id="displayName"></h2>
+
+        <div class="divider"></div>
+
+        <p class="invite-text">
+          Together with their families,
+        </p>
+        <h3 class="couple-names">Aria &amp; James</h3>
+        <p class="invite-text">
+          joyfully invite you to celebrate their wedding.
+        </p>
+
+        <div class="event-details">
+          <div class="detail">
+            <span class="detail-icon">📅</span>
+            <span>Saturday, June 14, 2025</span>
+          </div>
+          <div class="detail">
+            <span class="detail-icon">⏰</span>
+            <span>4:00 PM onwards</span>
+          </div>
+          <div class="detail">
+            <span class="detail-icon">📍</span>
+            <span>The Grand Ballroom, Rose Garden Hotel</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="rsvp-text">
+          Your presence will make our day complete.<br />
+          <strong>RSVP by June 1, 2025</strong>
+        </p>
+
+        <div class="card-bottom-ornament">🌸 With Love 🌸</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

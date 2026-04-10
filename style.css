@@ -1,0 +1,251 @@
+/* ── Reset & base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffe4ec 0%, #fff0f5 50%, #fce4ec 100%);
+  font-family: 'Georgia', serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+/* ── Layout ── */
+.container {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+/* ── Page title ── */
+.site-title {
+  font-size: 1.6rem;
+  color: #9c2752;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* ── Input form ── */
+.form-section {
+  width: 100%;
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 4px 20px rgba(156, 39, 82, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-section label {
+  font-size: 1rem;
+  color: #7a1a40;
+  font-weight: bold;
+}
+
+.form-section input {
+  padding: 12px 16px;
+  border: 2px solid #f4a6c0;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #4a1030;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-section input:focus {
+  border-color: #c0395f;
+}
+
+.form-section button {
+  padding: 13px;
+  background: linear-gradient(135deg, #c0395f, #9c2752);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.form-section button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.form-section button:active {
+  transform: translateY(0);
+}
+
+/* ── Card wrapper (visibility + animation) ── */
+.card-wrapper {
+  width: 100%;
+}
+
+.card-wrapper.hidden {
+  display: none;
+}
+
+/* Fade-in animation triggered by JS */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-wrapper.visible {
+  display: block;
+  animation: fadeSlideIn 0.55s ease forwards;
+}
+
+/* ── Invitation card ── */
+.invitation-card {
+  background: #fff;
+  border: 2px solid #f4a6c0;
+  border-radius: 20px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(156, 39, 82, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Soft corner flourishes */
+.invitation-card::before,
+.invitation-card::after {
+  content: '❦';
+  position: absolute;
+  font-size: 5rem;
+  color: rgba(244, 166, 192, 0.25);
+  line-height: 1;
+}
+
+.invitation-card::before {
+  top: -8px;
+  left: -8px;
+}
+
+.invitation-card::after {
+  bottom: -8px;
+  right: -8px;
+  transform: rotate(180deg);
+}
+
+/* Ornaments */
+.card-top-ornament,
+.card-bottom-ornament {
+  font-size: 1rem;
+  color: #c0395f;
+  letter-spacing: 6px;
+  margin-bottom: 16px;
+}
+
+.card-bottom-ornament {
+  margin-top: 16px;
+  margin-bottom: 0;
+  letter-spacing: 2px;
+  font-size: 1.05rem;
+}
+
+/* Dear / name */
+.dear-label {
+  font-size: 1rem;
+  color: #9c2752;
+  margin-bottom: 4px;
+  font-style: italic;
+}
+
+.friend-name {
+  font-size: 2rem;
+  color: #c0395f;
+  font-weight: bold;
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+/* Divider */
+.divider {
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #f4a6c0, transparent);
+  margin: 16px auto;
+}
+
+/* Body text */
+.invite-text {
+  font-size: 0.95rem;
+  color: #6b3048;
+  line-height: 1.7;
+}
+
+.couple-names {
+  font-size: 1.55rem;
+  color: #9c2752;
+  margin: 8px 0;
+  font-style: italic;
+}
+
+/* Event details */
+.event-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px auto;
+  max-width: 320px;
+  text-align: left;
+}
+
+.detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: #6b3048;
+  background: #fff5f8;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.detail-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* RSVP */
+.rsvp-text {
+  font-size: 0.92rem;
+  color: #7a1a40;
+  line-height: 1.7;
+}
+
+/* ── Responsive ── */
+@media (max-width: 400px) {
+  .friend-name {
+    font-size: 1.5rem;
+  }
+
+  .couple-names {
+    font-size: 1.25rem;
+  }
+
+  .invitation-card {
+    padding: 28px 18px;
+  }
+}
