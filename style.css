@@ -1,0 +1,414 @@
+/* Base Variables & Settings */
+:root {
+    --bg-color: #fcf9f2;
+    --primary-color: #d4af37;
+    /* Gold */
+    --primary-hover: #c5a028;
+    --text-dark: #333333;
+    --text-light: #666666;
+    --card-bg: #ffffff;
+    --accent-pink: #f9e1e0;
+    /* Pastel Pink */
+
+    --font-elegant: 'Great Vibes', cursive;
+    --font-modern: 'Montserrat', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-modern);
+    background: linear-gradient(135deg, var(--bg-color), var(--accent-pink));
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: row;
+    gap: 3rem;
+    max-width: 1200px;
+    width: 100%;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* Controls Section */
+.controls-card {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 400px;
+    flex-shrink: 0;
+}
+
+.controls-card h1 {
+    font-family: var(--font-elegant);
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.controls-card p {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-family: var(--font-modern);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--font-modern);
+    margin-bottom: 1.5rem;
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+/* Audio Controls (Switch) */
+.audio-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.audio-controls span {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked+.slider {
+    background-color: var(--primary-color);
+}
+
+input:checked+.slider:before {
+    transform: translateX(26px);
+}
+
+.slider.round {
+    border-radius: 24px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Preview Container */
+.preview-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.preview-container.show {
+    display: flex;
+    opacity: 1;
+    transform: scale(1);
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Invitation Card Design */
+.invitation-card {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 450px;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-border {
+    border: 2px solid var(--primary-color);
+    border-radius: 10px;
+    height: 100%;
+    padding: 2rem;
+    position: relative;
+}
+
+.card-border::before,
+.card-border::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--primary-color);
+}
+
+.card-border::before {
+    top: -6px;
+    left: -6px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.card-border::after {
+    bottom: -6px;
+    right: -6px;
+    border-left: none;
+    border-top: none;
+}
+
+.card-content {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.floral-decor {
+    width: 60px;
+    margin: 0 auto;
+}
+
+.top-decor {
+    margin-bottom: 20px;
+}
+
+.bottom-decor {
+    margin-top: 20px;
+}
+
+.greeting {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.guest-name {
+    font-family: var(--font-elegant);
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+.message {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    color: var(--text-dark);
+}
+
+.couple-names {
+    font-family: var(--font-elegant);
+    font-size: 2.8rem;
+    color: var(--text-dark);
+    margin-bottom: 2rem;
+}
+
+.couple-names .ampersand {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin: 0 10px;
+}
+
+.event-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding-top: 2rem;
+    border-top: 1px dashed rgba(212, 175, 55, 0.5);
+}
+
+.detail-item .label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.3rem;
+}
+
+.detail-item .value {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* Actions */
+.actions {
+    margin-top: 2rem;
+}
+
+.secondary-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.8rem 1.5rem;
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--font-modern);
+}
+
+.secondary-btn:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .app-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .controls-card,
+    .preview-container {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 1rem;
+    }
+
+    .controls-card {
+        padding: 1.5rem;
+    }
+
+    .controls-card h1 {
+        font-size: 2rem;
+    }
+
+    .invitation-card {
+        padding: 10px;
+    }
+
+    .card-border {
+        padding: 1rem;
+    }
+
+    .guest-name {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .couple-names {
+        font-size: 1.8rem;
+    }
+
+    .couple-names .ampersand {
+        font-size: 1.4rem;
+    }
+
+    .message {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .detail-item .value {
+        font-size: 0.9rem;
+    }
+}

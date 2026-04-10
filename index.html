@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for elegant typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- html2canvas for downloading the card -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Controls Section -->
+        <div class="controls-card">
+            <h1>Create Invitation</h1>
+            <p>Generate a beautiful invitation memory</p>
+
+            <div class="input-group">
+                <label for="friendName">Enter your name</label>
+                <input type="text" id="friendName" placeholder="Enter your name..." />
+            </div>
+
+            <button id="generateBtn" class="primary-btn">Generate Invitation</button>
+
+            <!-- Audio Controls -->
+            <div class="audio-controls">
+                <span>Background Music</span>
+                <label class="switch">
+                    <input type="checkbox" id="musicToggle">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+            <audio id="bgMusic" loop>
+                <source src="https://assets.mixkit.co/music/preview/mixkit-wedding-march-15.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+
+        <!-- Invitation Card Preview Section -->
+        <div class="preview-container" id="previewContainer">
+            <div class="invitation-card" id="invitationCard">
+                <!-- Outer Border -->
+                <div class="card-border">
+                    <div class="card-content">
+                        <!-- Floral Decor Top -->
+                        <div class="floral-decor top-decor">
+                            <svg viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M50 50 C 30 20, 10 30, 0 0 C 40 10, 45 40, 50 50 Z" fill="#d4af37"
+                                    opacity="0.8" />
+                                <path d="M50 50 C 70 20, 90 30, 100 0 C 60 10, 55 40, 50 50 Z" fill="#d4af37"
+                                    opacity="0.8" />
+                            </svg>
+                        </div>
+
+                        <div class="invitation-text">
+                            <p class="greeting">Dearest</p>
+                            <h2 class="guest-name" id="displayGuestName">[Friend's Name]</h2>
+
+                            <p class="message">You are joyfully invited to celebrate<br />my sister’s wedding</p>
+
+                            <div class="couple-names">
+                                <span>Shruti</span> <span class="ampersand">&amp;</span> <span>Chandan</span>
+                            </div>
+
+                            <div class="event-details">
+                                <div class="detail-item">
+                                    <span class="label">Date</span>
+                                    <span class="value">20/04/2026</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Time</span>
+                                    <span class="value">7:00 PM Onwards</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Venue</span>
+                                    <span class="value">Bihar,jamui<br>jamui,Khaira(patel nagar),811317</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floral Decor Bottom -->
+                        <div class="floral-decor bottom-decor">
+                            <svg viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg"
+                                style="transform: rotate(180deg);">
+                                <path d="M50 50 C 30 20, 10 30, 0 0 C 40 10, 45 40, 50 50 Z" fill="#d4af37"
+                                    opacity="0.8" />
+                                <path d="M50 50 C 70 20, 90 30, 100 0 C 60 10, 55 40, 50 50 Z" fill="#d4af37"
+                                    opacity="0.8" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="downloadBtn" class="secondary-btn">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download Image
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
